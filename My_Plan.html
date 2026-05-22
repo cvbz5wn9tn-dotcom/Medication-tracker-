@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI & Energy Intelligence Roadmap</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* الألوان الأساسية */
+            --bg-color: #0A192F;
+            --card-bg: #112240;
+            --border-color: #233554;
+            --text-main: #CCD6F6;
+            --text-muted: #8892B0;
+            --accent-green: #64FFDA;
+            --status-ahead: #52B788;
+            --status-track: #74C69D;
+            --status-behind: #F4A261;
+            --status-critical: #E63946;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Tajawal', 'Inter', sans-serif;
+            margin: 0;
+            padding: 20px 40px;
+            box-sizing: border-box;
+        }
+
+        h1, h2, h3 {
+            margin: 0 0 15px 0;
+            font-weight: 700;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header-title {
+            font-size: 24px;
+            color: #E6F1FF;
+            direction: ltr;
+        }
+
+        .header-date {
+            color: var(--accent-green);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        /* شبكة الكروت KPI */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .kpi-title {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .kpi-value {
+            font-size: 32px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            color: var(--accent-green);
+            direction: ltr;
+        }
+
+        .kpi-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        /* حاويات الأقسام */
+        .section-container {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        /* أشرطة التقدم */
+        .progress-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .progress-label {
+            width: 150px;
+            font-weight: 500;
+        }
+
+        .progress-bar-container {
+            flex-grow: 1;
+            height: 12px;
+            background-color: var(--bg-color);
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 0 15px;
+            border: 1px solid var(--border-color);
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background-color: var(--accent-green);
+            width: 0%; /* سيتم تعبئتها بالـ JS */
+            transition: width 1s ease-in-out;
+        }
+
+        .progress-value {
+            width: 50px;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+            direction: ltr;
+        }
+
+        /* الجداول */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            color: var(--text-muted);
+            font-weight: 600;
+            background-color: rgba(10, 25, 47, 0.5);
+        }
+
+        tr:hover {
+            background-color: rgba(23, 42, 69, 0.5);
+        }
+
+        .ltr-text {
+            direction: ltr;
+            display: inline-block;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* شارات الحالة */
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #fff;
+            text-align: center;
+            display: inline-block;
+            min-width: 80px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .grid-2-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        a.link-btn {
+            color: var(--accent-green);
+            text-decoration: none;
+            border: 1px solid var(--accent-green);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        a.link-btn:hover {
+            background-color: rgba(100, 255, 218, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <div class="header">
+        <div>
+            <div class="header-title">AI Infrastructure & Energy Intelligence Career Roadmap</div>
+            <div style="color: var(--text-muted); margin-top: 5px;">Executive Progress Dashboard</div>
+        </div>
+        <div class="header-date">2026 - 2029</div>
+    </div>
+
+    <!-- كروت الأداء KPIs -->
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-title">Overall Progress</div>
+            <div class="kpi-value">16%</div>
+            <div class="kpi-sub">Target: 15% <span style="color: var(--status-ahead);">(+1%)</span></div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-title">Study Hours (This Month)</div>
+            <div class="kpi-value">42 / 40</div>
+            <div class="kpi-sub">Status: <span class="status-badge" data-status="Ahead">Ahead</span></div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-title">Certifications</div>
+            <div class="kpi-value">1 / 5</div>
+            <div class="kpi-sub">PL-300 Completed</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-title">Master App Status</div>
+            <div class="kpi-value ltr-text" style="font-size: 24px;">Drafting SOP</div>
+            <div class="kpi-sub">Target: Nov 2026</div>
+        </div>
+    </div>
+
+    <!-- التقدم العام والسنوي -->
+    <div class="section-container">
+        <h2>أداء الخطة الاستراتيجية (Roadmap Progress)</h2>
+        
+        <div class="progress-row">
+            <div class="progress-label ltr-text">Overall 3-Years</div>
+            <div class="progress-bar-container"><div class="progress-bar-fill" data-progress="16"></div></div>
+            <div class="progress-value">16%</div>
+        </div>
+        
+        <div style="height: 1px; background-color: var(--border-color); margin: 20px 0;"></div>
+
+        <div class="progress-row">
+            <div class="progress-label ltr-text">Year 1: Foundation</div>
+            <div class="progress-bar-container"><div class="progress-bar-fill" data-progress="45"></div></div>
+            <div class="progress-value">45%</div>
+        </div>
+        <div class="progress-row">
+            <div class="progress-label ltr-text">Year 2: Master & AI</div>
+            <div class="progress-bar-container"><div class="progress-bar-fill" style="background-color: var(--text-muted);" data-progress="0"></div></div>
+            <div class="progress-value">0%</div>
+        </div>
+        <div class="progress-row">
+            <div class="progress-label ltr-text">Year 3: Execution</div>
+            <div class="progress-bar-container"><div class="progress-bar-fill" style="background-color: var(--text-muted);" data-progress="0"></div></div>
+            <div class="progress-value">0%</div>
+        </div>
+    </div>
+
+    <!-- متتبع المهارات والشهادات (عمودين) -->
+    <div class="grid-2-cols">
+        <!-- جدول المهارات -->
+        <div class="section-container">
+            <h2>متابعة المهارات (Skills Tracker)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Skill</th>
+                        <th>Current</th>
+                        <th>Target</th>
+                        <th>Gap</th>
+                        <th>Next Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="ltr-text">Python</td>
+                        <td>3</td>
+                        <td>5</td>
+                        <td style="color: var(--status-behind);">-2</td>
+                        <td>Advanced OOP & Pandas</td>
+                    </tr>
+                    <tr>
+                        <td class="ltr-text">Power BI Adv.</td>
+                        <td>4</td>
+                        <td>5</td>
+                        <td style="color: var(--status-behind);">-1</td>
+                        <td>Complex DAX</td>
+                    </tr>
+                    <tr>
+                        <td class="ltr-text">Azure AI Fundamentals</td>
+                        <td>1</td>
+                        <td>4</td>
+                        <td style="color: var(--status-critical);">-3</td>
+                        <td>Start AI-900 Path</td>
+                    </tr>
+                    <tr>
+                        <td class="ltr-text">Power Systems (DC)</td>
+                        <td>4</td>
+                        <td>5</td>
+                        <td style="color: var(--status-behind);">-1</td>
+                        <td>DC Sizing Equations</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- جدول الشهادات -->
+        <div class="section-container">
+            <h2>سجل الشهادات (Certifications)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Certificate</th>
+                        <th>Status</th>
+                        <th>Target Date</th>
+                        <th>Link</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="ltr-text">PL-300</td>
+                        <td><span class="status-badge" data-status="Completed">Completed</span></td>
+                        <td class="ltr-text">Jun 2026</td>
+                        <td><a href="#" class="link-btn">View</a></td>
+                    </tr>
+                    <tr>
+                        <td class="ltr-text">IELTS</td>
+                        <td><span class="status-badge" data-status="In Progress">In Progress</span></td>
+                        <td class="ltr-text">Aug 2026</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td class="ltr-text">AI-900</td>
+                        <td><span class="status-badge" data-status="Not Started">Not Started</span></td>
+                        <td class="ltr-text">Oct 2026</td>
+                        <td>-</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- خطة العمل الشهرية والمشاريع -->
+    <div class="section-container">
+        <h2>خطة العمل الشهرية (Monthly Action Plan) - May 2026</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Phase</th>
+                    <th>Skill / Task</th>
+                    <th>Target Hrs</th>
+                    <th>Actual Hrs</th>
+                    <th>Progress</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="ltr-text">Foundation</td>
+                    <td class="ltr-text">Python Data Structures</td>
+                    <td>15</td>
+                    <td>18</td>
+                    <td class="ltr-text">100%</td>
+                    <td><span class="status-badge" data-status="Ahead">Ahead</span></td>
+                    <td>Completed early</td>
+                </tr>
+                <tr>
+                    <td class="ltr-text">Master Prep</td>
+                    <td class="ltr-text">IELTS Writing Practice</td>
+                    <td>10</td>
+                    <td>8</td>
+                    <td class="ltr-text">80%</td>
+                    <td><span class="status-badge" data-status="Behind">Behind</span></td>
+                    <td>Need to focus next week</td>
+                </tr>
+                <tr>
+                    <td class="ltr-text">Project</td>
+                    <td class="ltr-text">AI DC Energy Dash (Draft)</td>
+                    <td>15</td>
+                    <td>16</td>
+                    <td class="ltr-text">30%</td>
+                    <td><span class="status-badge" data-status="On Track">On Track</span></td>
+                    <td>Data model built</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- JavaScript لتفعيل الحالات والأشرطة -->
+    <script>
+        // دالة لتلوين شارات الحالة تلقائياً
+        document.addEventListener("DOMContentLoaded", () => {
+            const badges = document.querySelectorAll('.status-badge');
+            badges.forEach(badge => {
+                const status = badge.getAttribute('data-status');
+                if (status === 'Ahead' || status === 'Completed') {
+                    badge.style.backgroundColor = 'var(--status-ahead)';
+                } else if (status === 'On Track' || status === 'In Progress') {
+                    badge.style.backgroundColor = 'var(--status-track)';
+                    badge.style.color = '#0A192F'; // لجعل النص مقروءاً
+                } else if (status === 'Behind') {
+                    badge.style.backgroundColor = 'var(--status-behind)';
+                    badge.style.color = '#0A192F';
+                } else if (status === 'Critical' || status === 'Failed') {
+                    badge.style.backgroundColor = 'var(--status-critical)';
+                } else {
+                    badge.style.backgroundColor = 'var(--border-color)'; // Not Started
+                }
+            });
+
+            // تحريك أشرطة التقدم عند التحميل
+            setTimeout(() => {
+                const progressBars = document.querySelectorAll('.progress-bar-fill');
+                progressBars.forEach(bar => {
+                    const targetWidth = bar.getAttribute('data-progress');
+                    bar.style.width = targetWidth + '%';
+                });
+            }, 300);
+        });
+    </script>
+</body>
+</html>
